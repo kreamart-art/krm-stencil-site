@@ -26,14 +26,19 @@ self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
   if (req.mode === 'navigate') {
+    const cached = () => caches.match(req).then((hit) => hit || caches.match('/app/'))
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone()
-          caches.open(CACHE).then((c) => c.put(req, copy))
+          // A server error (during a deploy or an outage) must not replace the working app.
+          if (res.status >= 500) return cached().then((hit) => hit || res)
+          if (res.ok) {
+            const copy = res.clone()
+            caches.open(CACHE).then((c) => c.put(req, copy))
+          }
           return res
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/app/'))),
+        .catch(cached),
     )
     return
   }
