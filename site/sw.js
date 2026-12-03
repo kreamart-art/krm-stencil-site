@@ -1,8 +1,13 @@
-// KRM Stencil offline support: every file the app loads is kept, so it keeps working
+// TRACE offline support: every file the app loads is kept, so it keeps working
 // without internet after the first use. Pages are fetched network-first for updates;
 // content-hashed assets come from the cache.
-const CACHE = 'krm-stencil-v1'
-const CORE = ['/app/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']
+const CACHE = 'trace-v1'
+const CORE = [
+  '/app/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
+  '/brand/trace-wordmark.png', '/brand/trace-mark.png',
+  // The first-start slides.
+  '/site/photo.webp', '/site/primary.webp', '/site/inner.webp', '/site/fills.webp', '/site/tones.webp', '/site/stencil.webp',
+]
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()

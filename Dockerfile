@@ -1,4 +1,4 @@
-# KRM Stencil website + installable app: prebuilt static files served by nginx.
+# TRACE website + installable app: prebuilt static files served by nginx.
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY site/ /usr/share/nginx/html/
