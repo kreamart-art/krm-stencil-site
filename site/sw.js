@@ -1,10 +1,12 @@
 // TRACE offline support: every file the app loads is kept, so it keeps working
 // without internet after the first use. Pages are fetched network-first for updates;
 // content-hashed assets come from the cache.
-const CACHE = 'trace-v1'
+// Bump when a file in public/ changes under the same name (icons, fonts, the model), so devices fetch it again.
+const CACHE = 'trace-v2'
 const CORE = [
   '/app/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
   '/brand/trace-wordmark.png', '/brand/trace-mark.png',
+  '/fonts/BebasNeue-Regular.woff2', '/fonts/Roboto-Regular.ttf', '/fonts/Roboto-Medium.ttf', '/fonts/Roboto-Bold.ttf',
   // The first-start slides.
   '/site/photo.webp', '/site/primary.webp', '/site/inner.webp', '/site/fills.webp', '/site/tones.webp', '/site/stencil.webp',
 ]
